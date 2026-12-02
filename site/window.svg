@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="740" viewBox="0 0 720 740" role="img" aria-labelledby="title desc">
+  <title id="title">夜窗下的一封信</title>
+  <desc id="desc">小城的灯火渐稀。窗前的红色台灯照亮木桌上的信封，墨水瓶旁搁着刚放下的钢笔。</desc>
+  <defs>
+    <linearGradient id="sky" x2=".18" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#151f38"/><stop offset=".58" stop-color="#39495f"/><stop offset="1" stop-color="#9a9692"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" x2="1" y1="0" y2=".55">
+      <stop stop-color="#48505a"/><stop offset=".5" stop-color="#b7a78f"/><stop offset="1" stop-color="#716f70"/>
+    </linearGradient>
+    <linearGradient id="wall" x2="1" y2="1">
+      <stop stop-color="#384052"/><stop offset=".8" stop-color="#575962"/><stop offset="1" stop-color="#77716e"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" x2="1" y1=".1" y2=".85">
+      <stop stop-color="#e7a082"/><stop offset=".26" stop-color="#cb6a56"/><stop offset=".72" stop-color="#a64132"/><stop offset="1" stop-color="#74352e"/>
+    </linearGradient>
+    <linearGradient id="light" x2=".55" y2="1">
+      <stop stop-color="#ffde94" stop-opacity=".47"/><stop offset="1" stop-color="#ffe6aa" stop-opacity=".1"/>
+    </linearGradient>
+    <radialGradient id="pool">
+      <stop stop-color="#f5dcac" stop-opacity=".98"/><stop offset=".72" stop-color="#f2d6a3" stop-opacity=".83"/><stop offset="1" stop-color="#efd3a5" stop-opacity=".14"/>
+    </radialGradient>
+    <pattern id="cream-windows" width="44" height="42" patternUnits="userSpaceOnUse">
+      <path d="M8 6h5v9H8zm20 0h7v9h-7z" fill="#d9be8a" opacity=".9"/>
+      <path d="M8 26h5v8H8z" fill="#8b969e"/><path d="M27 25h7v9h-7z" fill="#415168"/>
+    </pattern>
+    <pattern id="night-windows" width="29" height="34" patternUnits="userSpaceOnUse">
+      <path d="M7 7h4v7H7zm12 0h4v7h-4z" fill="#747e85"/><path d="M7 23h4v5H7z" fill="#b8aa90"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="m-1 1 2-2m-1 6 5-5m-1 6 2-2" fill="none" stroke="#152032" stroke-width=".85"/>
+    </pattern>
+    <pattern id="paper-lines" width="28" height="9" patternUnits="userSpaceOnUse">
+      <path d="M0 7h28" stroke="#7892a1" stroke-width=".55"/>
+    </pattern>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="3" stitchTiles="stitch" seed="19"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <clipPath id="scene"><rect width="720" height="740"/></clipPath>
+    <clipPath id="glass"><path d="M0 0h578v460L0 485z"/></clipPath>
+  </defs>
+  <g clip-path="url(#scene)">
+    <rect width="720" height="740" fill="url(#wall)"/>
+    <g clip-path="url(#glass)">
+      <rect x="-1" y="-1" width="586" height="503" fill="url(#sky)"/>
+      <!-- A narrow rim of moonlight, cut from the same ink as the sky. -->
+      <path d="M339 75c-1 15 7 26 21 30 6 2 12 2 18 0-6 9-15 14-25 12-13-2-23-12-24-24 0-8 3-14 10-18z" fill="#ece3c9"/>
+      <g fill="#e6d6b2">
+        <circle cx="105" cy="65" r="1.4"/><circle cx="146" cy="180" r=".9"/><circle cx="62" cy="150" r=".9"/>
+        <circle cx="198" cy="47" r=".9"/><circle cx="222" cy="139" r="1.2"/><circle cx="389" cy="45" r="1.25"/>
+        <circle cx="470" cy="146" r="1"/><circle cx="286" cy="193" r="1.4"/><circle cx="418" cy="205" r=".8"/>
+        <path d="m129 121 1-4 1 4 4 1-4 1-1 4-1-4-4-1z" opacity=".8"/>
+      </g>
+      <g fill="#647082">
+        <path d="M-8 342h46v-16h16v16h13v-32h27v8h12v18h13v-42h34v-8h4v8h18v36h12v-16h23v5h15v18h16v-25h24v-15h21v-9h6v9h12v29h21v-19h20v16h13v-39h29v-19h9v17h22v45h13v-18h17v21h16v-29h39v18h21v-41h30v12h12v40h22v66H-8z"/>
+        <path d="M-4 354h27v-19h11v-9h6v10h15v24h36v-13h30v12h18v-18h29v25h39v-25h25v8h17v24h21v-35h35v29h21v-15h22v9h34v-23h26v-18h18v29h31v-6h14v15h25v-21h26v-23h7v23h19v28h14v50H-4z" fill="#596577"/>
+      </g>
+      <g stroke="#a6a6a2" stroke-width="1.4" opacity=".7">
+        <path d="M44 350v13m7-11v10m79-59v12m7-10v9m157-7v10m6-9v8m71-29v13m6-10v11m77 30v12m6-9v6"/>
+      </g>
+      <path d="M0 370h56v117H0zm75-14 24-13 13 8 9-5 19 12v123H75zm213 25h26v-18h38v18h60v98H288z" fill="#415065"/>
+      <g fill="#323f50">
+        <path d="M-6 408v-46l47-16 41 14v124H-6z"/>
+        <path d="m104 411 40-27 53 13v88h-93z"/>
+        <path d="M174 347h22v-32l33-10 68 8v29h18v144H174z"/>
+        <path d="M369 359h24v-31h58l13 7v29h29v118H369z"/>
+        <path d="m498 376 42-22 67 15v113H498z"/>
+      </g>
+      <path d="m-3 367 44-13v128H-3zm205-49 25-7v34h-25zm-19 39 84-8v135h-84zm215-20h45v26h-45zm-18 37h85v94h-85z" fill="url(#night-windows)" opacity=".68"/>
+      <path d="m232 306 65 7v29l-65-4zm-12 43 86 5v130h-86z" fill="#293749"/>
+      <path d="m222 355 78 4v119h-78z" fill="url(#cream-windows)" opacity=".6"/>
+      <path d="M0 417q144-28 290 0t319-3M-5 439q184-46 318-10t295-1" stroke="#1c2939" stroke-width="1.8" fill="none"/>
+      <g stroke="#343d4b" fill="none"><path d="M53 345v-25m0 11-12-2m11-6h10m-8 8 11-1m179-26v-23l-10-2m5 6h15" stroke-width="1.4"/></g>
+      <path d="M-4 463q37-33 66-34 18-25 49-24 31 0 54 31 34-10 49 11 38-22 60 3 36-31 63-24 31-20 57 2 24-10 40 11 23-28 57-19 28-20 45 2 25-5 48 12v62H-4z" fill="#253343"/>
+      <path d="M-8 469q48-24 76-17 21-17 39-16m222 20q36-26 61-20m61 23q35-27 53-24" stroke="#5b6670" stroke-width="2" fill="none"/>
+      <!-- A blue reflection at the edge of the panes. -->
+      <path d="m45 0 73 0-101 480H0V362zM489 0h14L363 464h-12z" fill="#cbd2cb" opacity=".045"/>
+    </g>
+    <!-- Window frame and sill. -->
+    <path d="m558 0 20 0v465l-20 2z" fill="#182437"/>
+    <path d="m575 0 12 0v469l-12-4z" fill="#a39985"/>
+    <path d="M165 0h9l-2 473-9 0z" fill="#233042"/><path d="M174 0h3l-2 470h-3z" fill="#819097"/>
+    <path d="m0 239 565-15v8L0 247z" fill="#283448"/><path d="m0 247 565-15v2L0 249z" fill="#8d9697" opacity=".8"/>
+    <path d="m0 474 576-20 38 11L0 498z" fill="#b0a792"/><path d="m0 497 614-32-1 11L0 516z" fill="#4f5154"/>
+    <path d="m0 508 612-35v15L0 531z" fill="#3a4150"/>
+    <!-- Curtain gathers in alternating ink and unprinted paper along the right edge. -->
+    <path d="M608-5h118v490l-26 2-14-7-24 5-15-9-24 4-16-8-16 1q27-190 17-478z" fill="#969086"/>
+    <path d="M628 0h15c9 180-4 308-20 479l-16-7q29-260 21-472zm44 0h18c7 200-9 346-9 482l-19 3q19-251 10-485z" fill="#c0b9a7"/>
+    <path d="M609 0h6c12 127 6 276-14 470l-10 3q27-233 18-473zm43 0h5c8 181-7 337-10 476l-9 1q21-271 14-477zm48 0h11l-10 487-15-7q20-307 14-480z" fill="#64646a"/>
+    <path d="M645 0h12q11 249-11 475l-16 2q20-204 15-477z" fill="url(#hatch)" opacity=".26"/>
+    <!-- Timber desk with a long lamp reflection and two close-set edges. -->
+    <path d="m-3 532 723-45v253H0z" fill="url(#table)"/>
+    <path d="M-2 595q88-12 197-18m-138-34 167-9m23 148 162-5m177-103 130-5m-82 80 86-4M15 666q80-11 106-8m347 51 246-8m-671-8 109-7" fill="none" stroke="#514d4c" stroke-width="1.4" opacity=".3"/>
+    <path d="m0 698 720-51v93H0z" fill="#6f6a66" opacity=".32"/>
+    <path d="m0 712 720-41v7L0 724z" fill="#514f53" opacity=".7"/>
+    <!-- The articulated arm runs behind the light. -->
+    <path d="M536 550c0-22 29-37 66-39s66 8 68 29l2 9c-6 13-34 23-66 25-32 1-64-5-69-14z" fill="#232d38"/>
+    <ellipse cx="603" cy="544" rx="66" ry="23" transform="rotate(-4 603 544)" fill="#59616a"/>
+    <ellipse cx="603" cy="541" rx="56" ry="18" transform="rotate(-4 603 541)" fill="#47505c"/>
+    <path d="m604 542-24-169 45-137-127 26-5-9 141-38 11 17-50 143 24 166z" fill="#222d3a"/>
+    <path d="m609 536-21-162 47-146m-5-8-123 35" fill="none" stroke="#9b978e" stroke-width="3"/>
+    <path d="m577 372 12-1" stroke="#303646" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="634" cy="225" r="11" fill="#283344"/><circle cx="634" cy="225" r="5" fill="#858782"/>
+    <path d="M620 550q34 12 59-5 19-11 43-8" fill="none" stroke="#303a44" stroke-width="3"/>
+    <path d="m482 244 29-9 6 20-29 9z" fill="#273344"/>
+    <!-- Warm paper cone, a red enamel shade and a fine dark chain. -->
+    <path d="M389 339q40 15 132 19l53 229q-197 74-417 32z" fill="url(#light)"/>
+    <ellipse cx="358" cy="604" rx="221" ry="43" transform="rotate(-7 358 604)" fill="url(#pool)"/>
+    <path d="M392 329q12-44 42-70 18-17 46-20c18-1 24 5 33 19l42 69c-54 31-109 38-163 14z" fill="url(#shade)"/>
+    <path d="M390 329q60 15 162-6l6 11c-46 28-118 37-170 10z" fill="#803f35"/>
+    <path d="M388 341q77 16 169-10l3 6q-91 42-172 11z" fill="#efd5a2"/>
+    <path d="M444 261q22-18 41-18m-80 78q18-38 28-43" fill="none" stroke="#ebb399" stroke-width="3" opacity=".75"/>
+    <path d="M519 350v49" stroke="#383d45" stroke-width="1.25" stroke-dasharray="1.5 2.3"/><ellipse cx="519" cy="401" rx="2.5" ry="4" fill="#433c37"/>
+    <!-- An envelope over ruled writing paper; a pencilled fold casts the accent shadow. -->
+    <path d="m114 600 167-60 157 42-170 75z" fill="#5e5b57" opacity=".48"/>
+    <path d="m115 595 171-57 150 43-172 70z" fill="#e8dfc7"/>
+    <path d="m119 597 166-56 145 41-166 66z" fill="url(#paper-lines)" opacity=".7"/>
+    <path d="m193 617 166-66 133 38-160 82z" fill="#5a5552" opacity=".5"/>
+    <path d="m195 610 167-62 130 37-161 79z" fill="#f6e8ce"/>
+    <path d="m196 610 132 56 164-81" stroke="#c9b89f" stroke-width="2.3" fill="none"/>
+    <path d="m199 609 140 9 148-33-156 49z" fill="#dfd0b6"/>
+    <path d="m196 609 167-62 129 38-153 38z" fill="#f1dfbe"/>
+    <path d="m196 609 143 14 152-38" stroke="#bfae95" stroke-width="1.8" fill="none"/>
+    <path d="M330 617q8-7 16-4l5 4-2 7-8 5-9-2-3-5z" fill="#a74c3f"/><path d="m334 620 5-3 5-1" fill="none" stroke="#d2896c" stroke-width="1"/>
+    <!-- Nib and ink bottle. -->
+    <path d="m391 660 97-55 7 4-96 58z" fill="#564e4b" opacity=".45"/>
+    <path d="m397 651 76-49 5 6-76 50-14 2z" fill="#263746"/>
+    <path d="m397 651 6 7-16 4 5-8z" fill="#d9b87f"/>
+    <path d="m395 656-8 6" stroke="#5b514a" stroke-width="1"/>
+    <path d="m470 603 13-9q5-2 8 2t-2 7l-13 8z" fill="#364453"/>
+    <path d="m477 602 11-6m-82 53 59-38" stroke="#a8a295" stroke-width="1.4"/>
+    <path d="m63 583 39-8 23 8-39 10z" fill="#363f49" opacity=".5"/>
+    <path d="m70 546 29-4 10 6-1 32-28 5-11-7z" fill="#273646"/>
+    <path d="m80 553 27-6v33l-27 4z" fill="#35465a"/>
+    <path d="m80 553 5-1v23l-5 1z" fill="#68727b" opacity=".7"/>
+    <path d="m81 561 23-5v10l-23 4z" fill="#c6bbaa"/>
+    <path d="m75 539 23-4 6 5v6l-25 5-4-3z" fill="#1e2937"/>
+    <path d="m75 539 23-4 6 5-25 4z" fill="#59616b"/>
+    <rect width="720" height="740" filter="url(#grain)" opacity=".093" style="mix-blend-mode:soft-light"/>
+  </g>
+</svg>

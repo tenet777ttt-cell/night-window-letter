@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN" data-light="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f2e8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="一封可以慢慢拆开的私信。">
+  <title>一封私信</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./letter.css">
+  <script defer src="./reader.js"></script>
+</head>
+<body data-state="locked">
+<a class="skip-link" href="#main">跳至主要内容</a>
+<header class="mast">
+  <a class="brand" href="./" aria-label="返回信封"><img src="./icon.svg" width="31" height="31" alt=""><span>夜间信箱</span></a>
+  <div class="mast-tools">
+    <span id="progressLabel" hidden>0%</span>
+    <button type="button" class="text-btn" id="tocToggle" hidden aria-haspopup="dialog">信笺目录</button>
+    <button type="button" class="icon-btn" id="preferences" hidden aria-haspopup="dialog" aria-label="阅读设置"><span aria-hidden="true">Aa</span></button>
+  </div>
+  <progress id="progress" max="100" value="0" aria-label="阅读进度" hidden></progress>
+</header>
+<main id="main" tabindex="-1">
+  <section id="cover" class="cover" aria-labelledby="bookTitle">
+    <div class="cover-inner">
+      <div class="cover-copy">
+        <p class="eyebrow">私人通信 <span aria-hidden="true">／</span> 夜信</p>
+        <h1 id="bookTitle">一封私信</h1>
+        <p id="dek">用寄信人发来的完整链接拆信。</p>
+        <button id="openLetter" type="button" hidden>拆开这封信</button>
+        <button id="resumeLetter" type="button" class="text-btn" hidden>从折角处继续</button>
+        <div id="keyEntry" hidden>
+          <form id="keyForm">
+            <label for="accessKey">阅读钥匙</label>
+            <input id="accessKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="doorStatus">
+            <button type="submit">解封</button>
+          </form>
+        </div>
+        <p id="doorStatus" role="status"></p>
+        <noscript>请在浏览器中启用 JavaScript 以拆开这封加密信件。</noscript>
+      </div>
+      <figure class="cover-art">
+        <img src="./window.svg" width="680" height="740" alt="一盏书桌灯，照着夜窗前的一封信">
+        <figcaption><span>夜窗前的一封信</span><button id="windowLight" type="button" aria-pressed="false">换成夜灯</button></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="reader" aria-label="信纸" hidden>
+    <div class="reader-layout">
+      <aside class="side-notes"><p>信笺目录</p><nav id="contents" aria-label="信笺目录"></nav></aside>
+      <article id="letter" aria-label="信件全文"></article>
+    </div>
+    <footer id="colophon"><span class="seal-mark" aria-hidden="true">缄</span><button id="foldLetter" type="button" class="text-btn">把信折好</button></footer>
+  </section>
+</main>
+<dialog id="settings" aria-labelledby="settingsTitle"><div class="dialog-inner">
+  <button type="button" class="close icon-btn" data-close aria-label="关闭阅读设置">×</button>
+  <h2 id="settingsTitle">阅读设置</h2>
+  <div class="setting-row"><span>字号</span><div class="setting-controls"><button type="button" data-delta="-1" aria-label="减小字号">A−</button><output id="sizeValue" aria-live="polite"></output><button type="button" data-delta="1" aria-label="增大字号">A＋</button></div></div>
+  <div class="setting-row"><span>信纸</span><div class="setting-controls"><button type="button" data-light-choice="day" aria-pressed="true">日光</button><button type="button" data-light-choice="night" aria-pressed="false">夜灯</button></div></div>
+</div></dialog>
+<dialog id="mobileContents" aria-labelledby="tocTitle"><div class="dialog-inner"><button type="button" class="close icon-btn" data-close aria-label="关闭目录">×</button><h2 id="tocTitle">信笺目录</h2><nav id="mobileNav" aria-label="选择信笺"></nav></div></dialog>
+</body></html>

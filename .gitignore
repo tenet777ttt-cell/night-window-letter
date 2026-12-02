@@ -1,0 +1,12 @@
+*
+!.gitignore
+!site/
+!site/index.html
+!site/icon.svg
+!site/window.svg
+!site/letter.css
+!site/reader.js
+!site/letter.enc.json
+!.github/
+!.github/workflows/
+!.github/workflows/pages.yml
