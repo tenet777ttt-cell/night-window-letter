@@ -18,7 +18,6 @@
     return node;
   };
   let paragraphs = [];
-  let sections = [];
   let size = Math.min(28, Math.max(16, Number(read('size')) || 19));
   let current = 0;
   let bookmark = Math.max(0, Number(read('fold')) || 0);
@@ -67,7 +66,6 @@
     if (box.close) box.close(); else box.removeAttribute('open');
   }
   $('#preferences').addEventListener('click', () => dialog('#settings'));
-  $('#tocToggle').addEventListener('click', () => dialog('#mobileContents'));
   document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => close(button.closest('dialog'))));
   document.querySelectorAll('dialog').forEach(box => box.addEventListener('click', event => {
     if (event.target === box) close(box);
@@ -87,36 +85,12 @@
     title.replaceChildren(...data.titleLines.map(line => element('span', line)));
     $('#dek').textContent = data.opening;
     const article = $('#letter');
-    article.replaceChildren();
-    for (const [index, part] of data.sections.entries()) {
-      const section = element('section', '', 'movement');
-      section.id = 'leaf-' + (index + 1);
-      const mark = element('p', '信笺 ' + String(index + 1).padStart(2, '0'), 'section-mark');
-      mark.setAttribute('aria-hidden','true');
-      section.append(mark, element('h2', part.label));
-      const prose = element('div', '', 'prose');
-      const end = data.sections[index + 1]?.start ?? data.paragraphs.length;
-      for (let i = part.start; i < end; i++) {
-        const line = element('p', data.paragraphs[i], data.styles[i]);
-        line.dataset.p = i;
-        prose.append(line);
-      }
-      section.append(prose);
-      article.append(section);
-      for (const nav of [$('#contents'), $('#mobileNav')]) {
-        const link = element('button', part.label);
-        link.type = 'button';
-        link.dataset.section = index;
-        link.addEventListener('click', event => {
-          event.preventDefault();
-          if ($('#mobileContents').hasAttribute('open')) close($('#mobileContents'));
-          jump(section.querySelector('h2'), true);
-        });
-        nav.append(link);
-      }
-    }
-    paragraphs = [...article.querySelectorAll('[data-p]')];
-    sections = [...article.querySelectorAll('.movement')];
+    paragraphs = data.paragraphs.map((text, index) => {
+      const paragraph = element('p', text, data.styles[index]);
+      paragraph.dataset.p = index;
+      return paragraph;
+    });
+    article.replaceChildren(...paragraphs);
   }
 
   function track() {
@@ -125,12 +99,6 @@
     const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
     const first = paragraphs.findIndex(p => p.getBoundingClientRect().bottom > inset);
     current = atEnd || first < 0 ? paragraphs.length - 1 : first;
-    const active = paragraphs[current].closest('.movement');
-    const last = Math.max(0, sections.indexOf(active));
-    document.querySelectorAll('[data-section]').forEach(link => {
-      if (Number(link.dataset.section) === last) link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    });
     const total = document.documentElement.scrollHeight - innerHeight;
     const progress = Math.min(100, Math.max(0, Math.round(100 * scrollY / Math.max(total,1))));
     $('#progress').value = progress;
@@ -158,7 +126,7 @@
     document.body.dataset.state = folded ? 'finished' : 'cover';
     $('#cover').hidden = false;
     $('#reader').hidden = true;
-    $('#progressLabel').hidden = $('#progress').hidden = $('#tocToggle').hidden = $('#preferences').hidden = true;
+    $('#progressLabel').hidden = $('#progress').hidden = $('#preferences').hidden = true;
     $('#keyEntry').hidden = true;
     $('#openLetter').hidden = false;
     $('#resumeLetter').hidden = !(bookmark > 0 && bookmark < paragraphs.length - 1);
@@ -173,7 +141,7 @@
     document.body.dataset.state = 'reading';
     $('#cover').hidden = true;
     $('#reader').hidden = false;
-    $('#preferences').hidden = $('#tocToggle').hidden = $('#progress').hidden = $('#progressLabel').hidden = false;
+    $('#preferences').hidden = $('#progress').hidden = $('#progressLabel').hidden = false;
     if (start > 0) jump(paragraphs[start], true);
     else { window.scrollTo(0,0); $('#letter').tabIndex = -1; $('#letter').focus({preventScroll:true}); track(); }
   }
