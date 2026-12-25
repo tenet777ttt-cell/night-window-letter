@@ -18,7 +18,7 @@
     return node;
   };
   let paragraphs = [];
-  let size = Math.min(28, Math.max(16, Number(read('size')) || 19));
+  let size = Math.min(28, Math.max(16, Number(read('size')) || (innerWidth <= 640 ? 18 : 19)));
   let current = 0;
   let bookmark = Math.max(0, Number(read('fold')) || 0);
   let envelopePromise;
@@ -27,8 +27,10 @@
 
   function appearance(mode) {
     document.documentElement.dataset.light = mode === 'night' ? 'night' : 'day';
-    $('#windowLight').setAttribute('aria-pressed', String(mode === 'night'));
-    $('#windowLight').textContent = mode === 'night' ? '换回日光' : '换成夜灯';
+    const label = mode === 'night' ? '切换日光' : '切换夜灯';
+    $('#windowLight').setAttribute('aria-label', label);
+    $('#windowLight').title = label;
+    $('meta[name="theme-color"]').content = mode === 'night' ? '#0b1934' : '#afcfe2';
     document.documentElement.style.setProperty('--reader-size', size + 'px');
     $('#sizeValue').textContent = size + ' px';
     document.querySelectorAll('[data-light-choice]').forEach(button => {
@@ -38,7 +40,8 @@
       button.disabled = Number(button.dataset.delta) < 0 ? size <= 16 : size >= 28;
     });
   }
-  appearance(read('light'));
+  appearance(read('light') || 'night');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   $('#windowLight').addEventListener('click', () => {
     const mode = document.documentElement.dataset.light === 'night' ? 'day' : 'night';
     appearance(mode);
@@ -128,15 +131,33 @@
     $('#reader').hidden = true;
     $('#progressLabel').hidden = $('#progress').hidden = $('#preferences').hidden = true;
     $('#keyEntry').hidden = true;
-    $('#openLetter').hidden = false;
+    $('#openLetter').disabled = false;
     $('#resumeLetter').hidden = !(bookmark > 0 && bookmark < paragraphs.length - 1);
-    $('#openLetter').textContent = folded ? '再读一次' : '拆开这封信';
+    $('#action').textContent = folded ? '再读一次' : '拆开这封信';
+    $('#openLetter').setAttribute('aria-label',$('#action').textContent);
     document.body.dataset.fold = folded && bookmark >= paragraphs.length - 1 ? 'complete' : 'corner';
     $('#doorStatus').textContent = folded ? '信已折好。' : '';
     window.scrollTo(0,0);
     if (folded) $('#openLetter').focus({preventScroll:true});
   }
   function unfold(fromBookmark) {
+    if (!['cover','finished'].includes(document.body.dataset.state)) return;
+    document.body.dataset.state = 'opening';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      showLetter(fromBookmark);
+      return;
+    }
+    const envelope = $('.envelope');
+    const finish = event => {
+      if (event && event.animationName !== 'unwrap') return;
+      clearTimeout(fallback);
+      envelope.removeEventListener('animationend', finish);
+      showLetter(fromBookmark);
+    };
+    const fallback = setTimeout(finish, 1550);
+    envelope.addEventListener('animationend', finish);
+  }
+  function showLetter(fromBookmark) {
     const start = fromBookmark ? Math.min(bookmark, paragraphs.length - 1) : 0;
     document.body.dataset.state = 'reading';
     $('#cover').hidden = true;
@@ -161,7 +182,7 @@
   async function loadEnvelope() {
     if (local) return local.payload;
     if (!envelopePromise) {
-      envelopePromise = fetch('./letter.enc.json', {credentials:'omit'}).then(response => {
+      envelopePromise = fetch('./letter.enc.json?v=3', {credentials:'omit'}).then(response => {
         if (!response.ok) throw new Error('network');
         return response.json();
       }).catch(error => { envelopePromise = undefined; throw error; });
@@ -209,9 +230,15 @@
   }
   $('#keyForm').addEventListener('submit', event => {
     event.preventDefault();
-    void unlock(keyFrom($('#accessKey').value));
+    void unlock(keyFrom($('#accessKey').value) || keyFrom(location.hash));
   });
-  $('#keyEntry').hidden = false;
-  const initialKey = local?.key || keyFrom(location.hash);
-  if (initialKey) void unlock(initialKey);
-})(); 
+  async function tryLink() {
+    if (paragraphs.length) return;
+    const key = local?.key || keyFrom(location.hash);
+    if (key) await unlock(key);
+    $('#keyEntry').hidden = paragraphs.length > 0;
+  }
+  addEventListener('hashchange', tryLink);
+  addEventListener('online', tryLink);
+  void tryLink();
+})();

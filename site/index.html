@@ -1,56 +1,105 @@
 <!doctype html>
-<html lang="zh-CN" data-light="day">
+<html lang="zh-CN" data-light="night">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f7f2e8">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b1934">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="一封可以慢慢拆开的私信。">
-  <title>一封私信</title>
+  <title>一封私信 · 夜间信箱</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./letter.css?v=2">
-  <script defer src="./reader.js?v=2"></script>
+  <link rel="stylesheet" href="./letter.css?v=3">
+  <script defer src="./reader.js?v=3"></script>
+  <script defer src="./landscape.js?v=3"></script>
 </head>
 <body data-state="locked">
+<canvas aria-hidden="true" id="sky"></canvas>
 <a class="skip-link" href="#main">跳至主要内容</a>
 <header class="mast">
-  <a class="brand" href="./" aria-label="返回信封"><img src="./icon.svg" width="31" height="31" alt=""><span>夜间信箱</span></a>
+  <a class="brand" href="./" aria-label="夜间信箱，返回信封">
+    <svg viewBox="0 0 36 28" width="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+      <rect x="1.5" y="2" width="33" height="24" rx="2"/><path d="M2 3l16 13L34 3M2 25l11-11m21 11L23 14"/>
+      <circle cx="18" cy="15" r="3.3" fill="#d56452" stroke="none"/>
+    </svg>夜间信箱
+  </a>
   <div class="mast-tools">
     <span id="progressLabel" hidden>0%</span>
-    <button type="button" class="icon-btn" id="preferences" hidden aria-haspopup="dialog" aria-label="阅读设置"><span aria-hidden="true">Aa</span></button>
+    <button type="button" class="icon-btn" id="preferences" hidden aria-haspopup="dialog" aria-label="阅读设置">Aa</button>
+    <button id="windowLight" class="icon-btn" type="button" aria-label="切换日光">
+      <svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" aria-hidden="true">
+        <g id="sun"><circle cx="12" cy="12" r="4.65"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6 20 4"/></g>
+        <path id="moon" d="M20.8 14.2A9.2 9.2 0 0 1 9.8 3 9.3 9.3 0 1 0 20.8 14.2Z"/>
+      </svg>
+    </button>
   </div>
   <progress id="progress" max="100" value="0" aria-label="阅读进度" hidden></progress>
 </header>
 <main id="main" tabindex="-1">
   <section id="cover" class="cover" aria-labelledby="bookTitle">
-    <div class="cover-inner">
-      <div class="cover-copy">
-        <p class="eyebrow">私人通信 <span aria-hidden="true">／</span> 夜信</p>
-        <h1 id="bookTitle">一封私信</h1>
-        <p id="dek">用寄信人发来的完整链接拆信。</p>
-        <button id="openLetter" type="button" hidden>拆开这封信</button>
-        <button id="resumeLetter" type="button" class="text-btn" hidden>从折角处继续</button>
-        <div id="keyEntry" hidden>
-          <form id="keyForm">
-            <label for="accessKey">阅读钥匙</label>
-            <input id="accessKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="doorStatus">
-            <button type="submit">解封</button>
-          </form>
-        </div>
-        <p id="doorStatus" role="status"></p>
-        <noscript>请在浏览器中启用 JavaScript 以拆开这封加密信件。</noscript>
-      </div>
-      <figure class="cover-art">
-        <img src="./window.svg" width="680" height="740" alt="一盏书桌灯，照着夜窗前的一封信">
-        <figcaption><span>夜窗前的一封信</span><button id="windowLight" type="button" aria-pressed="false">换成夜灯</button></figcaption>
-      </figure>
+    <div class="heading">
+      <h1 id="bookTitle">一封私信</h1>
+      <div class="ornament" aria-hidden="true"><i></i></div>
     </div>
+    <button id="openLetter" type="button" disabled aria-label="拆开这封信">
+      <span class="envelope" aria-hidden="true">
+        <span class="lid">
+          <span class="triangle"></span>
+          <span class="wax">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="rim" x1=".2" y1="0" x2=".75" y2="1">
+                  <stop stop-color="#f39773"/><stop offset=".165" stop-color="#ad281e"/><stop offset=".37" stop-color="#771413"/><stop offset=".7" stop-color="#d13f29"/><stop offset=".94" stop-color="#8b1814"/><stop offset="1" stop-color="#5c1411"/>
+                </linearGradient>
+                <radialGradient id="wax" cx=".34" cy=".2" r=".83">
+                  <stop stop-color="#ef7960"/><stop offset=".27" stop-color="#d4442a"/><stop offset=".74" stop-color="#ae251b"/><stop offset="1" stop-color="#83160e"/>
+                </radialGradient>
+                <path id="heart" d="M60 84C53 75 32 64 34 48C36 35 53 33 60 46C69 33 85 36 86 50C87 64 68 75 60 84Z"/>
+              </defs>
+              <path d="M4 55Q-1 28 25 19Q49 -6 69 6Q79 9 86 9Q109 11 110 37C124 58 106 64 115 82Q116 97 95 101Q75 120 57 114C43 119 25 114 20 102Q-1 91 6 74Q-1 67 4 55" fill="url(#rim)" stroke="#84231a" stroke-width="1.5"/>
+              <circle cx="60" cy="59" r="49" fill="url(#wax)" stroke="url(#rim)" stroke-width="4"/>
+              <circle cx="60" cy="59" r="43.5" fill="none" stroke="#73130e" stroke-width="2"/>
+              <circle cx="60" cy="60.7" r="43.5" fill="none" stroke="#ff9973" stroke-opacity=".75" stroke-width="1.6"/>
+              <circle cx="60" cy="59" r="38" fill="none" stroke="#fcab79" stroke-width="2" stroke-linecap="round" stroke-dasharray=".25 5.72" opacity=".72"/>
+              <use href="#heart" fill="#80120d" y="2" stroke="#73130f" stroke-width="2"/>
+              <use href="#heart" fill="url(#wax)" y="-1" stroke="url(#rim)" stroke-width="2"/>
+              <path d="M37 49Q40 35 53 41M66 42Q74 35 81 43M14 53Q15 38 26 29" fill="none" stroke="#ffaf8e" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </span>
+        <span class="slip"><span id="dek"></span></span>
+        <span class="pocket"></span>
+        <span class="front"></span>
+        <span class="postmark">
+          <svg viewBox="0 0 200 106" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M0 40C32 27 46 59 94 39M0 50C32 37 46 69 94 49M0 60C32 47 46 79 94 59"/>
+            <circle cx="146" cy="53" r="49"/><circle cx="146" cy="53" r="43"/>
+            <circle cx="146" cy="53" r="35" stroke-dasharray="1.6 4"/>
+            <path d="M130 42h32m-32 23h32M146 27l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5Zm-3 48 3-4 3 4-3 4Z" fill="currentColor"/>
+            <text x="146" y="61.5" text-anchor="middle" stroke="none" fill="currentColor" font-size="23">亲启</text>
+          </svg>
+        </span>
+      </span>
+      <span class="prompt"><span id="action">拆开这封信</span></span>
+    </button>
+    <button id="resumeLetter" type="button" hidden>从折角处继续</button>
+    <div id="keyEntry" hidden>
+      <form id="keyForm">
+        <label for="accessKey">请扫描原二维码，或粘贴完整阅读链接</label>
+        <div><input id="accessKey" type="password" placeholder="阅读链接或钥匙" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="doorStatus">
+        <button type="submit">解封</button></div>
+      </form>
+    </div>
+    <p id="doorStatus" role="status"></p>
+    <noscript>请启用 JavaScript 以拆开这封信。</noscript>
   </section>
   <section id="reader" aria-label="信纸" hidden>
-    <article id="letter" class="prose" aria-label="信件全文"></article>
-    <footer id="colophon"><span class="seal-mark" aria-hidden="true">缄</span><button id="foldLetter" type="button" class="text-btn">把信折好</button></footer>
+    <div class="sheet">
+      <div class="letterhead" aria-hidden="true"><span>亲启</span></div>
+      <article id="letter" class="prose" aria-label="信件全文"></article>
+      <footer id="colophon"><button id="foldLetter" type="button"><span class="seal-mark" aria-hidden="true">缄</span>把信折好</button></footer>
+    </div>
   </section>
 </main>
 <dialog id="settings" aria-labelledby="settingsTitle"><div class="dialog-inner">
