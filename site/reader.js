@@ -182,7 +182,7 @@
   async function loadEnvelope() {
     if (local) return local.payload;
     if (!envelopePromise) {
-      envelopePromise = fetch('./letter.enc.json?v=3', {credentials:'omit'}).then(response => {
+      envelopePromise = fetch('./letter.enc.json?v=e8046a77', {credentials:'omit'}).then(response => {
         if (!response.ok) throw new Error('network');
         return response.json();
       }).catch(error => { envelopePromise = undefined; throw error; });
